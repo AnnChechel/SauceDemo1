@@ -10,6 +10,7 @@ public class HerokuPage extends BasePage {
     private final By box = By.id("hot-spot");
     private final By columnA = By.id("column-a");
     private final By columnB = By.id("column-b");
+    private final By headerColumnA = By.cssSelector("#column-a > header");
     private final By iframe = By.id("mce_0_ifr");
     private final By textFrame = By.cssSelector("#tinymce > p");
     Actions actions = new Actions(driver);
@@ -49,5 +50,9 @@ public class HerokuPage extends BasePage {
 
     public String getTextFromFrame() {
         return driver.findElement(textFrame).getText();
+    }
+
+    public String getHeaderColumnA() {
+        return driver.findElement(headerColumnA).getText();
     }
 }

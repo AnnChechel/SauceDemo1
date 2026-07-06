@@ -1,7 +1,6 @@
 package tests;
 
 import org.openqa.selenium.Alert;
-import org.openqa.selenium.By;
 import org.testng.annotations.Test;
 
 import static org.testng.Assert.*;
@@ -22,9 +21,9 @@ public class HerokuTest extends BaseTest {
     public void dragAndDrop() {
         herokuPage.openUrlHeroku("drag_and_drop");
         herokuPage.moveColumnsAToB();
-        assertEquals(driver.findElement(By.cssSelector("#column-a > header")).getText(), "B");
+        assertEquals(herokuPage.getHeaderColumnA(), "B");
         herokuPage.moveColumnsBToA();
-        assertEquals(driver.findElement(By.cssSelector("#column-a > header")).getText(), "A");
+        assertEquals(herokuPage.getHeaderColumnA(), "A");
     }
 
     @Test(description = "Frame")
