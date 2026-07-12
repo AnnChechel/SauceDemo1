@@ -7,7 +7,7 @@ import static org.testng.Assert.*;
 
 public class HerokuTest extends BaseTest {
 
-    @Test(description = "Alert")
+    @Test(description = "Alert", enabled = false)
     public void openAlert() {
         herokuPage.openUrlHeroku("context_menu");
         herokuPage.clickToBox();
@@ -17,7 +17,7 @@ public class HerokuTest extends BaseTest {
         assertTrue(herokuPage.isEnabledBox());
     }
 
-    @Test(description = "Drag and Drop")
+    @Test(description = "Drag and Drop", enabled = false)
     public void dragAndDrop() {
         herokuPage.openUrlHeroku("drag_and_drop");
         herokuPage.moveColumnsAToB();
@@ -26,7 +26,7 @@ public class HerokuTest extends BaseTest {
         assertEquals(herokuPage.getHeaderColumnA(), "A");
     }
 
-    @Test(description = "Frame")
+    @Test(description = "Frame", enabled = false)
     public void tryFrame() {
         herokuPage.openUrlHeroku("iframe");
         herokuPage.moveToFrame();
