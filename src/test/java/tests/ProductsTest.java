@@ -1,24 +1,31 @@
 package tests;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.testng.annotations.Optional;
+import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
 
+import static enums.TitleNaming.PRODUCTS;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
+import static user.UserFactory.withAdminPermission;
 
 public class ProductsTest extends BaseTest {
-    private static final Logger log = LoggerFactory.getLogger(ProductsTest.class);
 
-    @Test
-    public void checkGoodsAdded() {
-        loginPage.openUrl();
-        loginPage.login("standard_user", "secret_sauce");
-        assertEquals(productsPage.getTitle(), "Products", "Заголовок страницы не соответствует");
+    @Parameters("browser")
+    @Test(description = "Проверка добавления товаров в корзину")
+    public void checkGoodsAdded(@Optional("chrome")String browser) {
+        loginPage
+                .openUrl()
+                .login(withAdminPermission());
+        assertEquals(productsPage.getTitle(), PRODUCTS.getDisplayName(), "Заголовок страницы не соответствует");
 
-        productsPage.addGoodsInBasket();
-        assertTrue(productsPage.checkIsDisplayedCountGoodsInShoppingCart());
-        assertEquals(productsPage.checkCounterValue(), "rgb(226, 35, 26)");
-        assertEquals(productsPage.checkCountGoodsInShoppingCart(), "5");
+        int count = productsPage.addGoodsToBasket();
+        assertTrue(productsPage.checkIsDisplayedCountGoodsInShoppingCart(),
+                "Счетчик товаров в корзине не меняется");
+        assertEquals(Integer.valueOf(productsPage.checkCountGoodsInShoppingCart()), count,
+                "Количество добавленных в корзину товаров не совпадает " +
+                        "с числом товаров изображенным на корзине");
+        assertEquals(productsPage.checkCounterValue(), productsPage.getColorCounter(browser),
+                "Цвет круга на значке корзины не совпадает с шаблоном");
     }
 }
