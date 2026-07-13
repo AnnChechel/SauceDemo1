@@ -27,10 +27,4 @@ public class UserFactory {
         return new User(PropertyReader.getProperty("saucedemo.user").toUpperCase(),
                 PropertyReader.getProperty("saucedemo.password"));
     }
-
 }
-
-//
-//
-//
-//                {"Standard_user", "secret_sauce", "Epic sadface: Username and password do not match any user in this service"}
