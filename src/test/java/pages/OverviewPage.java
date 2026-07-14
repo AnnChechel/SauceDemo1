@@ -25,7 +25,6 @@ public class OverviewPage extends BasePage {
 
     public void clickFinishButton() {
         driver.findElement(finishButton).click();
-
     }
 
     public BigDecimal getSumItemPrice() {
